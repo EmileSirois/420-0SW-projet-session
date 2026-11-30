@@ -2028,7 +2028,6 @@ color = Color(1, 0.9137255, 0.627451, 1)
 texture = SubResource("GradientTexture2D_mvo2r")
 script = ExtResource("8_75aq2")
 base_energy = 1.5
-speed = 1.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1904688722]
 position = Vector2(465, 318)
@@ -2068,21 +2067,24 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/margin_bottom = 100
+theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer2" unique_id=744242336]
 layout_mode = 2
 
 [node name="RestartBtn" type="Button" parent="UI/MarginContainer2/VBoxContainer" unique_id=1044685103]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Restart"
 
 [node name="MainMenuButton" type="Button" parent="UI/MarginContainer2/VBoxContainer" unique_id=1902410891]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Main menu"
 
 [node name="QuitBtn" type="Button" parent="UI/MarginContainer2/VBoxContainer" unique_id=257933505]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Quit"
 
 [connection signal="pressed" from="UI/MarginContainer2/VBoxContainer/RestartBtn" to="." method="_on_restart_btn_pressed"]

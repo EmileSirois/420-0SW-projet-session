@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://vtlql2p8gyfm" path="res://scenes/tree_3.tscn" id="9_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://dqpbkv1cs76f2" path="res://assets/sprites/EnvironmentPack/Decorations/Flowers.png" id="10_w7kh3"]
 [ext_resource type="Texture2D" uid="uid://bvj32bv136ucn" path="res://assets/sprites/EnvironmentPack/Rocks/ClassicalRocks/AllRocks.png" id="11_e3hyu"]
+[ext_resource type="AudioStream" uid="uid://dw03gl4e6uxyy" path="res://assets/audio/dbsound-insects-birds-woods-596129.mp3" id="12_q5onr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w7kh3"]
 texture = ExtResource("3_4wyf3")
@@ -3731,3 +3732,7 @@ shape = SubResource("RectangleShape2D_xc1ax")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pond" unique_id=353071363]
 position = Vector2(-368, 14)
 polygon = PackedVector2Array(-3, -5, 33, -26, 113, -25, 167, 19, 183, 49, 178, 121, 144, 153, 47, 154, 17, 122, -23, 88, -36, 47, -29, 17)
+
+[node name="WindPlayer" type="AudioStreamPlayer" parent="." unique_id=741403012]
+stream = ExtResource("12_q5onr")
+autoplay = true
