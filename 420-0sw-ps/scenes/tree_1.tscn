@@ -204,14 +204,12 @@ sprite_frames = SubResource("SpriteFrames_pe641")
 frame_progress = 0.52145946
 
 [node name="Area2D" type="StaticBody2D" parent="." unique_id=2024694834]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1659727978]
 position = Vector2(0.5, 18.5)
 shape = SubResource("RectangleShape2D_cmc4h")
 
 [node name="Interactable" parent="." unique_id=165595025 node_paths=PackedStringArray("visual") instance=ExtResource("3_uk7mw")]
-visible = false
 visual = NodePath("../TreeSprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1135677684]

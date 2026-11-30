@@ -2,7 +2,9 @@ extends Node
 class_name Trees
 
 @onready var sprite : AnimatedSprite2D = $TreeSprite
+
 var captureNode : bool = false
+var biome : Biome
 
 func randomize_frames():
 	sprite.play("default")  # nom de ton animation

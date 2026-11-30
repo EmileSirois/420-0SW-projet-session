@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://bjv1lo7si2xn5"]
+
+[ext_resource type="Script" uid="uid://dvs446o15emsn" path="res://scripts/biomes/biome_forest.gd" id="1_70g7u"]
+[ext_resource type="Resource" uid="uid://deyfmdpx538gb" path="res://ressources/insects/insect_mantis.tres" id="1_htb4a"]
+[ext_resource type="Resource" uid="uid://biorbt24ri5ps" path="res://ressources/insects/insect_moth.tres" id="2_wknod"]
+[ext_resource type="Resource" uid="uid://c1hiltjgjsjdo" path="res://ressources/insects/insect_scarab.tres" id="3_pwy3y"]
+
+[resource]
+script = ExtResource("1_70g7u")
+possible_insects = [ExtResource("1_htb4a"), ExtResource("2_wknod"), ExtResource("3_pwy3y")]

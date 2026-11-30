@@ -1,20 +1,27 @@
 class_name GameLoop
 extends Node2D
 
-
-@export var pondRect : Rect2
+@export var pond_rect : Rect2
+@export var flower_field_rect : Rect2
 
 var pondInterractables : Array
+var flowerFieldInterractables : Array
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	CaptureManager.game_loop = self
 	
 	await get_tree().physics_frame
-	pondInterractables = get_areas_in_rect(pondRect)
+	pondInterractables = get_areas_in_rect(pond_rect)
+	flowerFieldInterractables = get_areas_in_rect(flower_field_rect)
 	
 	await get_tree().process_frame
 	CaptureManager.select_trees()
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("Finish"):
+		Events.ending_requested.emit()
+	
 
 func get_areas_in_rect(rect: Rect2, mask := 0xFFFFFFFF) -> Array[Area2D]:
 	var shape := RectangleShape2D.new()

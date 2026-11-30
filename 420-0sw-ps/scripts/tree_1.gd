@@ -33,3 +33,4 @@ func _on_interacted() -> void:
 
 func _on_capture_complete() -> void:
 	capturable = false
+	CaptureManager.capture_complete(biome)

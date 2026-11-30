@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3 uid="uid://bgc1dtctdauwe"]
+
+[ext_resource type="Resource" uid="uid://dddhf3fknxwx8" path="res://ressources/insects/insect_bee.tres" id="1_g83gp"]
+[ext_resource type="Script" uid="uid://b7bhpm3nttlud" path="res://scripts/biomes/biome_flower_field.gd" id="2_te378"]
+
+[resource]
+script = ExtResource("2_te378")
+possible_insects = [ExtResource("1_g83gp")]

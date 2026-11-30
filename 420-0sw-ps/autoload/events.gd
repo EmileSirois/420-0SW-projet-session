@@ -20,3 +20,6 @@ signal catalog_insects
 
 @warning_ignore("unused_signal")
 signal update_catalog
+
+@warning_ignore("unused_signal")
+signal ending_requested

@@ -6,6 +6,12 @@ var game_loop: GameLoop
 
 @export var insects : Array[Insect] = []
 
+const POND_BIOME := preload("res://ressources/biomes/biome_pond.tres")
+const FLOWER_FIELD_BIOME := preload("res://ressources/biomes/biome_flower_field.tres")
+const FOREST_BIOME := preload("res://ressources/biomes/biome_forest.tres")
+
+var rng = RandomNumberGenerator.new()
+
 # TODO :
 	# Selectionner aléatoirement des arbres qui seront availlable pour la capture
 	# Lorsqu'une capture est terminée, ajouter l'insecte capturé à l'inventaire
@@ -13,7 +19,6 @@ var game_loop: GameLoop
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Events.capture_complete.connect(capture_complete)
 	Events.catalog_insects.connect(catalog)
 	fetch_insects()
 
@@ -28,8 +33,15 @@ func fetch_insects():
 		var res := load("res://ressources/insects/".path_join(file))
 		insects.append(res)
 
-func capture_complete():
-	inventory.add_item(insects.pick_random(), 1)
+func capture_complete(biome: Biome):
+	var availlable_insects := biome.possible_insects
+	
+	var selected_insect : Insect
+	
+	if availlable_insects is Array:
+		selected_insect = availlable_insects.pick_random()
+	
+	inventory.add_item(selected_insect)
 	
 func catalog():
 	for item in inventory.items:
@@ -55,6 +67,32 @@ func select_trees():
 	#for t in tree_array:
 		#t.capturable = true
 	var pondTrees := game_loop.pondInterractables.map(func(i): return i.get_parent() if i is Interactable else null)
+	var flowerFieldTrees := game_loop.flowerFieldInterractables.map(func(i): return i.get_parent() if i is Interactable else null)
+	
+	const odds := 3
+	
 	for t in pondTrees:
-		t.capturable = true
+		t.biome = POND_BIOME
 		
+		var can_capture = rng.randi_range(0, odds)
+		
+		if can_capture == 1:
+			t.capturable = true
+		
+	for t in flowerFieldTrees:
+		if t is Trees:
+			t.biome = FLOWER_FIELD_BIOME
+			
+			var can_capture = rng.randi_range(0, odds)
+		
+			if can_capture == 1:
+				t.capturable = true
+	
+	for t in tree_array:
+		if t.biome == null:
+			t.biome = FOREST_BIOME
+			
+			var can_capture = rng.randi_range(0, odds)
+		
+			if can_capture == 1:
+				t.capturable = true

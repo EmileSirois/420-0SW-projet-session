@@ -9,7 +9,7 @@ var currentScene
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Events.scene_change.connect(_on_scene_switch)
-	
+	Events.ending_requested.connect(end)
 	currentScene = worldScene
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -30,3 +30,6 @@ func _on_scene_switch():
 	player.position = spawn
 	
 	sceneContainer.add_child(current)
+
+func end():
+	get_tree().change_scene_to_file("res://scenes/ending.tscn")

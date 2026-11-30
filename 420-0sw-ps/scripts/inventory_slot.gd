@@ -1,6 +1,7 @@
 class_name InventorySlot
 extends PanelContainer
 
+@warning_ignore("unused_signal")
 signal selected(index: int)
 signal slot_pressed(slot: InventorySlot)
 

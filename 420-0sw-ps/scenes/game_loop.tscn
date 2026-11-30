@@ -11,7 +11,8 @@
 [node name="game_loop" type="Node2D" unique_id=1177750953]
 y_sort_enabled = true
 script = ExtResource("1_0suxf")
-pondRect = Rect2(-550, -150, 430, 400)
+pond_rect = Rect2(-550, -150, 450, 400)
+flower_field_rect = Rect2(350, 0, 500, 500)
 
 [node name="HUD" parent="." unique_id=650408484 instance=ExtResource("5_17ir4")]
 

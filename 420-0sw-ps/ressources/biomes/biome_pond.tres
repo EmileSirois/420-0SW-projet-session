@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3 uid="uid://d1jm4dr7b50p8"]
+
+[ext_resource type="Script" uid="uid://c3c05310hk623" path="res://scripts/biomes/biome_pond.gd" id="1_aiwlj"]
+[ext_resource type="Resource" uid="uid://ceqntllo660u3" path="res://ressources/insects/insect_dragonfly.tres" id="1_gtn4o"]
+
+[resource]
+script = ExtResource("1_aiwlj")
+possible_insects = [ExtResource("1_gtn4o")]
