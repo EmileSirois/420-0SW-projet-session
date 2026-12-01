@@ -6,6 +6,8 @@ var game_loop: GameLoop
 
 @export var insects : Array[Insect] = []
 
+@onready var cap_audio := preload("res://assets/audio/universfield-magic-spell-02-250240.mp3")
+
 const POND_BIOME := preload("res://ressources/biomes/biome_pond.tres")
 const FLOWER_FIELD_BIOME := preload("res://ressources/biomes/biome_flower_field.tres")
 const FOREST_BIOME := preload("res://ressources/biomes/biome_forest.tres")
@@ -42,6 +44,8 @@ func capture_complete(biome: Biome):
 		selected_insect = availlable_insects.pick_random()
 	
 	inventory.add_item(selected_insect)
+	
+	AudioManager.play_sfx(cap_audio)
 	
 func catalog():
 	for item in inventory.items:

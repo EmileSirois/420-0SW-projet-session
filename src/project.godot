@@ -19,8 +19,8 @@ config/icon="uid://kd7diivpxilc"
 
 Events="*uid://j6j3jkr8y1im"
 CaptureManager="*uid://c11a2p0b40lm1"
-SoundManager="*uid://cb03cgc1myeey"
 DebugOverlay="*uid://4nlnh6tg6743"
+AudioManager="*uid://sxhc76wdkscy"
 
 [display]
 

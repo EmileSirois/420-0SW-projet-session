@@ -140,5 +140,5 @@ libraries/ = SubResource("AnimationLibrary_fjrip")
 
 [node name="WalkingAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1991207772]
 stream = ExtResource("3_qhqgy")
-volume_db = 2.346
+volume_db = 1.412
 autoplay = true

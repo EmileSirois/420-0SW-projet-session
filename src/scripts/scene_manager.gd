@@ -3,6 +3,7 @@ extends Node
 @onready var sceneContainer = $"../SceneContainer"
 @onready var player = $"../Player"
 @onready var parent := $".."
+@onready var door_audio := preload("res://assets/audio/dragon-studio-opening-door-450444.mp3")
 @export var houseScene : PackedScene
 @export var worldScene : PackedScene
 var currentScene
@@ -31,6 +32,8 @@ func _on_scene_switch():
 	player.position = spawn
 	
 	sceneContainer.add_child(current)
+	
+	AudioManager.play_sfx(door_audio)
 	
 	if(current is World):
 		parent.initiate()
