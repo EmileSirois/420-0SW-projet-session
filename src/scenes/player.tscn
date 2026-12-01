@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwthydgd3gbf4" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://d26jgfoncayhi" path="res://assets/player/Player_sprite_universal.png" id="2_g2els"]
+[ext_resource type="AudioStream" uid="uid://chx8gtax7vg3n" path="res://assets/audio/musicholder-walking-on-leaves-260279.mp3" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(18, 16)
@@ -136,3 +137,8 @@ limit_bottom = 1056
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1864135453]
 libraries/ = SubResource("AnimationLibrary_fjrip")
+
+[node name="WalkingAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1991207772]
+stream = ExtResource("3_qhqgy")
+volume_db = 2.346
+autoplay = true

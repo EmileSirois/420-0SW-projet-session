@@ -60,7 +60,7 @@ func verify_completion():
 			complete = false
 	
 	if complete:
-		print("Collection terminée!")
+		get_tree().change_scene_to_file("res://scenes/ending.tscn")
 
 func select_trees():
 	tree_array = get_tree().get_nodes_in_group("trees")

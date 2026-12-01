@@ -2,23 +2,26 @@ class_name Player
 extends CharacterBody2D
 
 @onready var animPlayer : AnimationPlayer = $AnimationPlayer
+@onready var walking_audio_player := $WalkingAudioPlayer
 const SPEED = 60.0
 var last_pressed : Vector2 = Vector2.ZERO
 var direction : Vector2 = Vector2.ZERO
 
 func _physics_process(_delta: float) -> void:
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var facing : String = "Down"
-	
+
 	if direction:
 		facing = get_facing(direction)
 		animPlayer.play(facing + "Walk")
 		velocity = direction * SPEED
+		if not walking_audio_player.playing:
+			walking_audio_player.play()
 	else:
-		velocity = Vector2(0, 0)
+		velocity = Vector2.ZERO
 		animPlayer.stop()
-	
+		if walking_audio_player.playing:
+			walking_audio_player.stop()
+
 	move_and_slide()
 
 func get_facing(dir: Vector2) -> String:

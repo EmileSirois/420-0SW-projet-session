@@ -2,6 +2,7 @@ extends Node
 
 @onready var sceneContainer = $"../SceneContainer"
 @onready var player = $"../Player"
+@onready var parent := $".."
 @export var houseScene : PackedScene
 @export var worldScene : PackedScene
 var currentScene
@@ -30,6 +31,9 @@ func _on_scene_switch():
 	player.position = spawn
 	
 	sceneContainer.add_child(current)
+	
+	if(current is World):
+		parent.initiate()
 
 func end():
 	get_tree().change_scene_to_file("res://scenes/ending.tscn")
