@@ -7,6 +7,10 @@ extends Control
 @onready var right_page := $Cover/MarginContainer/Pages/Almanac/AlmanacRightPAge
 @onready var flip_left_btn := %FlipLeftBtn
 @onready var flip_right_btn := %FlipRightBtn
+@onready var selected_name_label := %InsectName
+@onready var selected_amount_label := %AmountText
+@onready var selected_discovered_check := %DiscoveredCheck
+@onready var selected_overview_container := %SelectedOverviewContaienr
 
 const PAGE_SCENE_PATH := "res://scenes/page.tscn"
 
@@ -67,16 +71,14 @@ func _clear_page(container: Node) -> void:
 func _add_page(container: Node, index: int) -> void:
 	if index >= insects.size():
 		return
-
+	
 	var page : PageContent = load(PAGE_SCENE_PATH).instantiate()
 	container.add_child(page)       # d'abord dans l'arbre, pour que ses @onready soient prêts
 	page.set_item(insects[index])
-	
 
 func _on_flip_left_btn_pressed() -> void:
 	focus = maxi(focus - 2, 0)
 	refresh_almanac()
-
 
 func _on_flip_right_btn_pressed() -> void:
 	focus += 2
@@ -100,3 +102,20 @@ func _on_slot_pressed(slot: InventorySlot) -> void:
 
 	selected_slot = slot
 	slot.is_selected = true
+	build_selected_overview()
+
+func build_selected_overview() -> void:
+	if not selected_slot.filled:
+		selected_overview_container.hide()
+		return
+	
+	if selected_slot == null:
+		selected_overview_container.hide()
+		return
+	
+	selected_overview_container.show()
+	var selected_item = selected_slot.item_content
+	
+	selected_name_label.text = selected_item.display_name
+	selected_amount_label.text = "Quantité capturé : %s" % selected_item.collected_amount
+	

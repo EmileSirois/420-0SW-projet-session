@@ -3736,3 +3736,4 @@ polygon = PackedVector2Array(-3, -5, 33, -26, 113, -25, 167, 19, 183, 49, 178, 1
 [node name="WindPlayer" type="AudioStreamPlayer" parent="." unique_id=741403012]
 stream = ExtResource("12_q5onr")
 autoplay = true
+bus = &"Ambient"

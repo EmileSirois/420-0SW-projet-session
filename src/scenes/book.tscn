@@ -110,6 +110,38 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxTexture_dm1x1")
 
+[node name="MarginContainer" type="MarginContainer" parent="Cover/MarginContainer/Pages/Inventaire/InventoryRightPage" unique_id=1075346688]
+layout_mode = 2
+
+[node name="SelectedOverviewContaienr" type="VBoxContainer" parent="Cover/MarginContainer/Pages/Inventaire/InventoryRightPage/MarginContainer" unique_id=1299305535]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="InsectName" type="Label" parent="Cover/MarginContainer/Pages/Inventaire/InventoryRightPage/MarginContainer/SelectedOverviewContaienr" unique_id=1134032420]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Moth"
+
+[node name="AmountText" type="Label" parent="Cover/MarginContainer/Pages/Inventaire/InventoryRightPage/MarginContainer/SelectedOverviewContaienr" unique_id=122283599]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="DiscoveredCheck" type="CheckBox" parent="Cover/MarginContainer/Pages/Inventaire/InventoryRightPage/MarginContainer/SelectedOverviewContaienr" unique_id=731666827]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.56646466, 0.29067275, 0.32093462, 1)
+disabled = true
+text = "   Découvert "
+
 [node name="Almanac" type="HBoxContainer" parent="Cover/MarginContainer/Pages" unique_id=848201502]
 visible = false
 layout_mode = 2

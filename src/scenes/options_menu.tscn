@@ -47,11 +47,27 @@ text = "Options"
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="VolumeLabel" type="Label" parent="VBoxContainer" unique_id=223561723]
+[node name="MasterVolumeLabel" type="Label" parent="VBoxContainer" unique_id=223561723]
 layout_mode = 2
-text = "Volume"
+text = "Volume général"
 
-[node name="VolumeSlider" type="HSlider" parent="VBoxContainer" unique_id=1059216938]
+[node name="MasterVolumeSlider" type="HSlider" parent="VBoxContainer" unique_id=1059216938]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SFXVolumeLabel" type="Label" parent="VBoxContainer" unique_id=1828359122]
+layout_mode = 2
+text = "Volume effets sonores"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="VBoxContainer" unique_id=356965356]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AmbientVolumeLabel" type="Label" parent="VBoxContainer" unique_id=912098155]
+layout_mode = 2
+text = "Volume ambiant"
+
+[node name="AmbientVolumeSlider" type="HSlider" parent="VBoxContainer" unique_id=1937471041]
 unique_name_in_owner = true
 layout_mode = 2
 

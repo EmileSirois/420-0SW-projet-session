@@ -16,6 +16,7 @@ func play_sfx(audio: AudioStream):
 	var audio_player = AudioStreamPlayer.new()
 	
 	audio_player.stream = audio
+	audio_player.bus = "SFX"
 	
 	add_child(audio_player)
 	
