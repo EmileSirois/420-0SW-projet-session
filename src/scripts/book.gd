@@ -11,6 +11,7 @@ extends Control
 @onready var selected_amount_label := %AmountText
 @onready var selected_discovered_check := %DiscoveredCheck
 @onready var selected_overview_container := %SelectedOverviewContaienr
+@onready var pages_tab := %Pages
 
 const PAGE_SCENE_PATH := "res://scenes/page.tscn"
 
@@ -24,6 +25,25 @@ func _ready() -> void:
 	fill_grid()
 	refresh_almanac()
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("Tab_right"):
+		if pages_tab.current_tab == 0:
+			pages_tab.current_tab = 1
+	
+	if Input.is_action_just_pressed("Tab_left"):
+		if pages_tab.current_tab == 1:
+			pages_tab.current_tab = 0
+	
+	if pages_tab.current_tab == 0:
+		return
+	
+	if Input.is_action_just_pressed("Page_right"):
+		if flip_right_btn.disabled == false:
+			_on_flip_right_btn_pressed()
+	
+	if Input.is_action_just_pressed("Page_left"):
+		if flip_left_btn.disabled == false:
+			_on_flip_left_btn_pressed()
 
 func update_inventory() -> void:
 	var slots := grid.get_children()
@@ -36,7 +56,6 @@ func update_inventory() -> void:
 		else:
 			slot.set_item(null)
 
-
 func fill_grid() -> void:
 	var slot_count = inventory.slot_count
 
@@ -44,7 +63,6 @@ func fill_grid() -> void:
 		var slot : InventorySlot = i_slot.instantiate()
 		grid.add_child(slot)
 		slot.slot_pressed.connect(_on_slot_pressed)
-
 
 func refresh_almanac() -> void:
 	insects = CaptureManager.insects
@@ -60,13 +78,11 @@ func refresh_almanac() -> void:
 
 	check_nav_limit()
 
-
 func _clear_page(container: Node) -> void:
 	for child in container.get_children():
 		if child is PageContent:
 			container.remove_child(child)
 			child.queue_free()
-
 
 func _add_page(container: Node, index: int) -> void:
 	if index >= insects.size():
@@ -118,4 +134,3 @@ func build_selected_overview() -> void:
 	
 	selected_name_label.text = selected_item.display_name
 	selected_amount_label.text = "Quantité capturé : %s" % selected_item.collected_amount
-	

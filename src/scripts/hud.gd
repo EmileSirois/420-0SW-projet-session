@@ -21,7 +21,7 @@ func resume() -> void:
 	get_tree().paused = false
 
 func capture_start() -> void:
-	captureMenu.show()
+	captureMenu.display()
 	pause()
 
 func capture_end() -> void:

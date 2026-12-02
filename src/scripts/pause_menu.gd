@@ -9,6 +9,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	hide()
+	resume_button.grab_focus()
 	resume_button.pressed.connect(resume)
 	options_button.pressed.connect(_on_pause_menu_button_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
@@ -42,4 +43,5 @@ func _on_pause_menu_button_pressed() -> void:
 
 func options_closed() -> void:
 	pause_menu_container.show()
-	options_button.grab_focus
+	options_button.grab_focus()
+	

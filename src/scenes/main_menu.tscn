@@ -25,6 +25,7 @@ texture = ExtResource("2_ekxnf")
 expand_mode = 2
 
 [node name="BaseMenuContainer" type="MarginContainer" parent="." unique_id=2069164809]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
